@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OnlyPets - Care Records</title>
+</head>
+<body>
+    <h1>Care Records for {{ pet.name }}</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <a href="{% url 'care_record_create' pet.pk %}">Add Care Record</a>
+
+    {% if records %}
+        {% for record in records %}
+            <div>
+                <h2>{{ record.title }}</h2>
+                <p>Type: {{ record.get_record_type_display }}</p>
+                <p>Date: {{ record.date }}</p>
+                <p>Next Due Date: {{ record.next_due_date|default:"Not specified" }}</p>
+                <p>Notes: {{ record.notes|default:"None" }}</p>
+
+                <a href="{% url 'care_record_update' pet.pk record.pk %}">Edit</a>
+                <a href="{% url 'care_record_delete' pet.pk record.pk %}">Delete</a>
+            </div>
+            <hr>
+        {% endfor %}
+    {% else %}
+        <p>No care records yet.</p>
+    {% endif %}
+
+    <a href="{% url 'pet_list' %}">Back to My Pets</a>
+</body>
+</html>

@@ -1,0 +1,20 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OnlyPets - Delete Pet</title>
+</head>
+<body>
+    <h1>Delete Pet</h1>
+
+    <p>Are you sure you want to delete {{ pet.name }}?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete</button>
+    </form>
+
+    <a href="{% url 'pet_list' %}">Cancel</a>
+</body>
+</html>

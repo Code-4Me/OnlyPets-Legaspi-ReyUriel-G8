@@ -29,3 +29,21 @@ class RegistrationForm(UserCreationForm):
             )
 
         return email
+
+
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ['full_name', 'email', 'phone_number']
+
+    def clean_email(self):
+        email = self.cleaned_data['email'].lower()
+
+        if User.objects.filter(email__iexact=email).exclude(
+            pk=self.instance.pk
+        ).exists():
+            raise forms.ValidationError(
+                'This email is already being used.'
+            )
+
+        return email

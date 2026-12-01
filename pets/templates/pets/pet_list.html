@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OnlyPets - My Pets</title>
+</head>
+<body>
+    <h1>My Pets</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <a href="{% url 'pet_create' %}">Add a Pet</a>
+
+    {% if pets %}
+        {% for pet in pets %}
+            <div>
+                <h2>{{ pet.name }}</h2>
+                <p>Species: {{ pet.get_species_display }}</p>
+                <p>Breed: {{ pet.breed|default:"Not specified" }}</p>
+                <p>Birth Date: {{ pet.birth_date|default:"Not specified" }}</p>
+
+                <a href="{% url 'pet_update' pet.pk %}">Edit</a>
+                <a href="{% url 'pet_delete' pet.pk %}">Delete</a>
+            </div>
+            <hr>
+        {% endfor %}
+    {% else %}
+        <p>You haven't added any pets yet.</p>
+    {% endif %}
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</body>
+</html>

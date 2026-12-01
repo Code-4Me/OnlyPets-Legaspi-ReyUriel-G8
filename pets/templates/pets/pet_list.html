@@ -26,6 +26,8 @@
 
                 <a href="{% url 'pet_update' pet.pk %}">Edit</a>
                 <a href="{% url 'pet_delete' pet.pk %}">Delete</a>
+		<a href="{% url 'care_record_list' pet.pk %}">Care Records</a>
+
             </div>
             <hr>
         {% endfor %}

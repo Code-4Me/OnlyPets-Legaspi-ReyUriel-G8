@@ -22,3 +22,27 @@ class Pet(models.Model):
 
     def __str__(self):
         return f'{self.name} ({self.owner.username})'
+
+
+class CareRecord(models.Model):
+    class RecordType(models.TextChoices):
+        VACCINATION = 'vaccination', 'Vaccination'
+        MEDICATION = 'medication', 'Medication'
+
+    pet = models.ForeignKey(
+        Pet,
+        on_delete=models.CASCADE,
+        related_name='care_records'
+    )
+    record_type = models.CharField(
+        max_length=20,
+        choices=RecordType.choices
+    )
+    title = models.CharField(max_length=150)
+    date = models.DateField()
+    next_due_date = models.DateField(null=True, blank=True)
+    notes = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.title} - {self.pet.name}'

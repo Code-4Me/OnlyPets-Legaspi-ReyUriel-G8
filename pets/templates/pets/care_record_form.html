@@ -1,0 +1,20 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OnlyPets - Care Record Form</title>
+</head>
+<body>
+    <h1>{% if record %}Edit Care Record{% else %}Add Care Record{% endif %}</h1>
+    <p>Pet: {{ pet.name }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save Record</button>
+    </form>
+
+    <a href="{% url 'care_record_list' pet.pk %}">Cancel</a>
+</body>
+</html>

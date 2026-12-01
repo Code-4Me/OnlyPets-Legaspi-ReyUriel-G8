@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OnlyPets - Dashboard</title>
+</head>
+<body>
+    <h1>Welcome, {{ request.user.full_name }}!</h1>
+
+    <p>Role: {{ request.user.get_role_display }}</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <h2>Pet Care Management</h2>
+    <p><a href="{% url 'pet_list' %}">Manage My Pets</a></p>
+
+    <h2>Account</h2>
+    <p><a href="{% url 'profile' %}">View My Profile</a></p>
+    <p><a href="{% url 'logout' %}">Logout</a></p>
+</body>
+</html>

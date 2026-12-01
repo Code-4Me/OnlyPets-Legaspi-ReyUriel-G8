@@ -1,0 +1,19 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OnlyPets - Pet Form</title>
+</head>
+<body>
+    <h1>{% if pet %}Edit Pet{% else %}Add a Pet{% endif %}</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save Pet</button>
+    </form>
+
+    <a href="{% url 'pet_list' %}">Cancel</a>
+</body>
+</html>

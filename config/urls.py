@@ -22,3 +22,6 @@ urlpatterns = [
     path('', include('accounts.urls')),
     path('pets/', include('pets.urls')),
 ]
+
+handler404 = 'config.views.custom_404'
+handler500 = 'config.views.custom_500'

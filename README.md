@@ -53,6 +53,14 @@ OnlyPets is a web-based pet care management system developed using Django and Su
 
 7. Open `http://127.0.0.1:8000/` in your browser.
 
+## Running Tests
+
+Run the automated tests for the pet management and care record features:
+
+```bash
+python manage.py test
+```
+
 ## Environment Variables
 
 The application requires:

@@ -147,3 +147,65 @@ class PetCareTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertTrue(Pet.objects.filter(pk=self.pet.pk).exists())
+
+    def test_pet_update_with_valid_input(self):
+        self.client.login(username='testowner', password='TestPass123!')
+
+        response = self.client.post(
+            reverse('pet_update', kwargs={'pk': self.pet.pk}),
+            {
+                'name': 'Buddy Updated',
+                'species': 'dog',
+                'breed': 'Golden Retriever',
+                'birth_date': '',
+            }
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.pet.refresh_from_db()
+        self.assertEqual(self.pet.name, 'Buddy Updated')
+
+    def test_pet_creation_rejects_future_birth_date(self):
+        self.client.login(username='testowner', password='TestPass123!')
+
+        response = self.client.post(reverse('pet_create'), {
+            'name': 'Future Pet',
+            'species': 'dog',
+            'breed': 'Beagle',
+            'birth_date': '2099-01-01',
+        })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(
+            Pet.objects.filter(name='Future Pet', owner=self.owner).exists()
+        )
+
+    def test_pet_delete_with_post(self):
+        self.client.login(username='testowner', password='TestPass123!')
+
+        response = self.client.post(
+            reverse('pet_delete', kwargs={'pk': self.pet.pk})
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(Pet.objects.filter(pk=self.pet.pk).exists())
+
+    def test_care_record_delete_get_does_not_delete_record(self):
+        self.client.login(username='testowner', password='TestPass123!')
+
+        record = CareRecord.objects.create(
+            pet=self.pet,
+            record_type='vaccination',
+            title='Rabies Vaccine',
+            date=date(2026, 12, 1),
+        )
+
+        response = self.client.get(
+            reverse(
+                'care_record_delete',
+                kwargs={'pet_id': self.pet.pk, 'pk': record.pk}
+            )
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(CareRecord.objects.filter(pk=record.pk).exists())

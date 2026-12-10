@@ -1,20 +1,33 @@
+{% extends 'base.html' %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>OnlyPets - Admin Dashboard</title>
-</head>
-<body>
+{% block title %}Admin Dashboard | OnlyPets{% endblock %}
+
+{% block content %}
+<section class="welcome-card">
+    <div class="eyebrow">ADMINISTRATION</div>
+
     <h1>Welcome, {{ request.user.full_name }}!</h1>
-
-    <p>Role: {{ request.user.get_role_display }}</p>
-
-    <h2>Admin Dashboard</h2>
     <p>You are logged in as an administrator.</p>
 
-    <h2>Account</h2>
-    <p><a href="{% url 'profile' %}">View My Profile</a></p>
-    <p><a href="{% url 'logout' %}">Logout</a></p>
-</body>
-</html>
+    <span class="button button-secondary">{{ request.user.get_role_display }}</span>
+</section>
+
+<section class="dashboard-section">
+    <h2>Account Management</h2>
+    <p>Manage your administrator account.</p>
+
+    <div class="dashboard-grid">
+        <a href="{% url 'profile' %}" class="dashboard-card">
+            <div class="pet-symbol">👤</div>
+            <h3>My Profile</h3>
+            <p>View and update your account information.</p>
+        </a>
+
+        <a href="{% url 'logout' %}" class="dashboard-card">
+            <div class="pet-symbol">↪️</div>
+            <h3>Logout</h3>
+            <p>Securely sign out of your account.</p>
+        </a>
+    </div>
+</section>
+{% endblock %}

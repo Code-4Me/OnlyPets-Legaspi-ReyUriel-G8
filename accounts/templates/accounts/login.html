@@ -1,33 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OnlyPets - Login</title>
-</head>
-<body>
-    <h1>Login to OnlyPets</h1>
+{% extends 'base.html' %}
 
-    {% if error %}
-        <p style="color: red;">{{ error }}</p>
-    {% endif %}
+{% block title %}Login | OnlyPets{% endblock %}
 
-    <form method="POST">
-        {% csrf_token %}
+{% block content %}
+<div class="auth-wrapper">
+    <section class="auth-card">
+        <div class="eyebrow">WELCOME BACK</div>
 
-        <p>
-            <label>Username:</label>
-            <input type="text" name="username" required>
-        </p>
+        <h1>Login to OnlyPets</h1>
+        <p>Sign in to manage your pets and keep track of their care.</p>
 
-        <p>
-            <label>Password:</label>
-            <input type="password" name="password" required>
-        </p>
+        {% if error %}
+            <p class="form-error">{{ error }}</p>
+        {% endif %}
 
-        <button type="submit">Login</button>
-    </form>
+        <form method="POST">
+            {% csrf_token %}
 
-    <p>Don't have an account? <a href="{% url 'register' %}">Register</a></p>
-</body>
-</html>
+            <p>
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+            </p>
+
+            <p>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </p>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p>Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+    </section>
+</div>
+{% endblock %}

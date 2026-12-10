@@ -1,23 +1,26 @@
+{% extends 'base.html' %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OnlyPets - Register</title>
-</head>
-<body>
-    <h1>Create an OnlyPets Account</h1>
-    <p>Register to manage your pets and their care records.</p>
+{% block title %}Register | OnlyPets{% endblock %}
 
-    <form method="POST">
-        {% csrf_token %}
+{% block content %}
+<div class="auth-wrapper">
+    <section class="auth-card">
+        <div class="eyebrow">GET STARTED</div>
 
-        {{ form.as_p }}
+        <h1>Create an Account</h1>
+        <p>Join OnlyPets to organize your pets' information and care records.</p>
 
-        <button type="submit">Create Account</button>
-    </form>
+        <form method="POST">
+            {% csrf_token %}
 
-    <p>Already have an account? Login feature coming soon.</p>
-</body>
-</html>
+            {{ form.as_p }}
+
+            <div class="form-actions">
+                <button type="submit">Create Account</button>
+            </div>
+        </form>
+
+        <p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+    </section>
+</div>
+{% endblock %}

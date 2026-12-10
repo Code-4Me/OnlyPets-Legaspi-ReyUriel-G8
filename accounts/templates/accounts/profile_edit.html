@@ -1,19 +1,24 @@
+{% extends 'base.html' %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>OnlyPets - Edit Profile</title>
-</head>
-<body>
-    <h1>Edit Profile</h1>
+{% block title %}Edit Profile | OnlyPets{% endblock %}
 
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Save Changes</button>
-    </form>
+{% block content %}
+<div class="auth-wrapper">
+    <section class="auth-card">
+        <div class="eyebrow">ACCOUNT SETTINGS</div>
 
-    <a href="{% url 'profile' %}">Cancel</a>
-</body>
-</html>
+        <h1>Edit Profile</h1>
+        <p>Update your personal information below.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <div class="form-actions">
+                <button type="submit">Save Changes</button>
+                <a href="{% url 'profile' %}" class="button button-secondary">Cancel</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

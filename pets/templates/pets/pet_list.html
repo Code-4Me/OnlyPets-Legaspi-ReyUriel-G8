@@ -1,40 +1,54 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>OnlyPets - My Pets</title>
-</head>
-<body>
+{% extends 'base.html' %}
+
+{% block title %}My Pets | OnlyPets{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="eyebrow">YOUR PET COLLECTION</div>
     <h1>My Pets</h1>
+    <p>Manage your pets and keep their important information organized.</p>
+</div>
 
-    {% if messages %}
-        {% for message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endif %}
+<div class="section-heading">
+    <h2>All Registered Pets</h2>
+    <a href="{% url 'pet_create' %}" class="button">+ Add a Pet</a>
+</div>
 
-    <a href="{% url 'pet_create' %}">Add a Pet</a>
-
-    {% if pets %}
+{% if pets %}
+    <div class="card-grid">
         {% for pet in pets %}
-            <div>
+            <article class="card pet-card">
+                <div class="pet-symbol">🐾</div>
+
                 <h2>{{ pet.name }}</h2>
-                <p>Species: {{ pet.get_species_display }}</p>
-                <p>Breed: {{ pet.breed|default:"Not specified" }}</p>
-                <p>Birth Date: {{ pet.birth_date|default:"Not specified" }}</p>
+                <p>{{ pet.get_species_display }}</p>
 
-                <a href="{% url 'pet_update' pet.pk %}">Edit</a>
-                <a href="{% url 'pet_delete' pet.pk %}">Delete</a>
-		<a href="{% url 'care_record_list' pet.pk %}">Care Records</a>
+                <div class="detail-item">
+                    <span>Breed</span>
+                    <strong>{{ pet.breed|default:"Not specified" }}</strong>
+                </div>
 
-            </div>
-            <hr>
+                <div class="detail-item">
+                    <span>Birth Date</span>
+                    <strong>{{ pet.birth_date|default:"Not specified" }}</strong>
+                </div>
+
+                <div class="card-actions">
+                    <a href="{% url 'care_record_list' pet.pk %}">Care Records</a>
+                    <a href="{% url 'pet_update' pet.pk %}">Edit</a>
+                    <a href="{% url 'pet_delete' pet.pk %}" style="color: var(--danger);">Delete</a>
+                </div>
+            </article>
         {% endfor %}
-    {% else %}
-        <p>You haven't added any pets yet.</p>
-    {% endif %}
-
-    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
-</body>
-</html>
+    </div>
+{% else %}
+    <div class="empty-state">
+        <div class="pet-symbol">🐾</div>
+        <h2>No pets added yet</h2>
+        <p>You haven't registered any pets. Add your first pet to get started!</p>
+        <a href="{% url 'pet_create' %}" class="button">Add Your First Pet</a>
+    </div>
+{% endif %}
+{% endblock %}
+```

@@ -1,20 +1,30 @@
+{% extends 'base.html' %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>OnlyPets - Delete Care Record</title>
-</head>
-<body>
-    <h1>Delete Care Record</h1>
+{% block title %}Delete Care Record | OnlyPets{% endblock %}
 
-    <p>Are you sure you want to delete "{{ record.title }}" for {{ pet.name }}?</p>
+{% block content %}
+<div class="auth-wrapper">
+    <section class="auth-card">
+        <div class="eyebrow">CONFIRMATION</div>
 
-    <form method="POST">
-        {% csrf_token %}
-        <button type="submit">Yes, Delete</button>
-    </form>
+        <div class="pet-symbol">⚠️</div>
 
-    <a href="{% url 'care_record_list' pet.pk %}">Cancel</a>
-</body>
-</html>
+        <h1>Delete Care Record?</h1>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ record.title }}</strong> for {{ pet.name }}?
+            This action cannot be undone.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-actions">
+                <button type="submit" class="button-danger">Yes, Delete Record</button>
+                <a href="{% url 'care_record_list' pet.pk %}" class="button button-secondary">Cancel</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

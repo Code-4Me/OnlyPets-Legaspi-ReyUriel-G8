@@ -1,39 +1,61 @@
+{% extends 'base.html' %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>OnlyPets - Care Records</title>
-</head>
-<body>
-    <h1>Care Records for {{ pet.name }}</h1>
+{% block title %}Care Records | OnlyPets{% endblock %}
 
-    {% if messages %}
-        {% for message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endif %}
+{% block content %}
+<div class="page-heading">
+    <div class="eyebrow">PET HEALTH TRACKER</div>
+    <h1>Care Records</h1>
+    <p>View and manage the care history of <strong>{{ pet.name }}</strong>.</p>
+</div>
 
-    <a href="{% url 'care_record_create' pet.pk %}">Add Care Record</a>
+<div class="section-heading">
+    <h2>{{ pet.name }}'s Records</h2>
+    <a href="{% url 'care_record_create' pet.pk %}" class="button">+ Add Care Record</a>
+</div>
 
-    {% if records %}
+{% if records %}
+    <div class="card-grid">
         {% for record in records %}
-            <div>
+            <article class="card record-card">
+                <div class="pet-symbol">📋</div>
+
                 <h2>{{ record.title }}</h2>
-                <p>Type: {{ record.get_record_type_display }}</p>
-                <p>Date: {{ record.date }}</p>
-                <p>Next Due Date: {{ record.next_due_date|default:"Not specified" }}</p>
-                <p>Notes: {{ record.notes|default:"None" }}</p>
+                <p>{{ record.get_record_type_display }}</p>
 
-                <a href="{% url 'care_record_update' pet.pk record.pk %}">Edit</a>
-                <a href="{% url 'care_record_delete' pet.pk record.pk %}">Delete</a>
-            </div>
-            <hr>
+                <div class="detail-item">
+                    <span>Date</span>
+                    <strong>{{ record.date }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Next Due Date</span>
+                    <strong>{{ record.next_due_date|default:"Not specified" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Notes</span>
+                    <strong>{{ record.notes|default:"None" }}</strong>
+                </div>
+
+                <div class="card-actions">
+                    <a href="{% url 'care_record_update' pet.pk record.pk %}">Edit</a>
+                    <a href="{% url 'care_record_delete' pet.pk record.pk %}" style="color: var(--danger);">Delete</a>
+                </div>
+            </article>
         {% endfor %}
-    {% else %}
-        <p>No care records yet.</p>
-    {% endif %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <div class="pet-symbol">📋</div>
+        <h2>No care records yet</h2>
+        <p>Start keeping track of {{ pet.name }}'s vaccinations and medications.</p>
+        <a href="{% url 'care_record_create' pet.pk %}" class="button">Add First Care Record</a>
+    </div>
+{% endif %}
 
-    <a href="{% url 'pet_list' %}">Back to My Pets</a>
-</body>
-</html>
+<div style="margin-top: 28px;">
+    <a href="{% url 'pet_list' %}" class="button button-secondary">← Back to My Pets</a>
+</div>
+{% endblock %}
+```

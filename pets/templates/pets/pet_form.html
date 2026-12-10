@@ -1,19 +1,33 @@
+{% extends 'base.html' %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>OnlyPets - Pet Form</title>
-</head>
-<body>
-    <h1>{% if pet %}Edit Pet{% else %}Add a Pet{% endif %}</h1>
+{% block title %}{% if pet %}Edit Pet{% else %}Add a Pet{% endif %} | OnlyPets{% endblock %}
 
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Save Pet</button>
-    </form>
+{% block content %}
+<div class="auth-wrapper">
+    <section class="auth-card">
+        <div class="eyebrow">PET PROFILE</div>
 
-    <a href="{% url 'pet_list' %}">Cancel</a>
-</body>
-</html>
+        <h1>{% if pet %}Edit Pet{% else %}Add a Pet{% endif %}</h1>
+
+        <p>
+            {% if pet %}
+                Update {{ pet.name }}'s information below.
+            {% else %}
+                Add your pet's details to start organizing their care.
+            {% endif %}
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <div class="form-actions">
+                <button type="submit">
+                    {% if pet %}Save Changes{% else %}Add Pet{% endif %}
+                </button>
+                <a href="{% url 'pet_list' %}" class="button button-secondary">Cancel</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

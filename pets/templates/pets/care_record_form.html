@@ -1,20 +1,31 @@
+{% extends 'base.html' %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>OnlyPets - Care Record Form</title>
-</head>
-<body>
-    <h1>{% if record %}Edit Care Record{% else %}Add Care Record{% endif %}</h1>
-    <p>Pet: {{ pet.name }}</p>
+{% block title %}{% if record %}Edit Care Record{% else %}Add Care Record{% endif %} | OnlyPets{% endblock %}
 
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Save Record</button>
-    </form>
+{% block content %}
+<div class="auth-wrapper">
+    <section class="auth-card">
+        <div class="eyebrow">PET CARE</div>
 
-    <a href="{% url 'care_record_list' pet.pk %}">Cancel</a>
-</body>
-</html>
+        <h1>{% if record %}Edit Care Record{% else %}Add Care Record{% endif %}</h1>
+
+        <p>
+            {% if record %}
+                Update the care record for {{ pet.name }}.
+            {% else %}
+                Add a new health or care record for {{ pet.name }}.
+            {% endif %}
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <div class="form-actions">
+                <button type="submit">Save Record</button>
+                <a href="{% url 'care_record_list' pet.pk %}" class="button button-secondary">Cancel</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

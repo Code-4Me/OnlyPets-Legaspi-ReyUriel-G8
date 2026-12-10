@@ -1,26 +1,44 @@
+```html
+{% extends 'base.html' %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>OnlyPets - Dashboard</title>
-</head>
-<body>
-    <h1>Welcome, {{ request.user.full_name }}!</h1>
+{% block title %}Dashboard | OnlyPets{% endblock %}
 
-    <p>Role: {{ request.user.get_role_display }}</p>
+{% block content %}
+<section class="welcome-card">
+    <div class="eyebrow">YOUR PET CARE SPACE</div>
+    <h1>Welcome back, {{ request.user.full_name }}!</h1>
+    <p>Keep your pets' information and care records organized in one place.</p>
+    <a href="{% url 'pet_list' %}" class="button button-secondary">View My Pets</a>
+</section>
 
-    {% if messages %}
-        {% for message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endif %}
+<div class="section-heading">
+    <div>
+        <div class="eyebrow">QUICK ACCESS</div>
+        <h2>Manage your pet care</h2>
+    </div>
+</div>
 
-    <h2>Pet Care Management</h2>
-    <p><a href="{% url 'pet_list' %}">Manage My Pets</a></p>
+<div class="card-grid">
+    <article class="card">
+        <div class="pet-symbol">🐾</div>
+        <h2>My Pets</h2>
+        <p>View and manage your registered pets and their details.</p>
+        <a href="{% url 'pet_list' %}" class="button">View Pets</a>
+    </article>
 
-    <h2>Account</h2>
-    <p><a href="{% url 'profile' %}">View My Profile</a></p>
-    <p><a href="{% url 'logout' %}">Logout</a></p>
-</body>
-</html>
+    <article class="card">
+        <div class="pet-symbol">📋</div>
+        <h2>Care Records</h2>
+        <p>Keep track of your pets' vaccination and medication records.</p>
+        <a href="{% url 'pet_list' %}" class="button button-secondary">View Records</a>
+    </article>
+
+    <article class="card">
+        <div class="pet-symbol">👤</div>
+        <h2>My Profile</h2>
+        <p>Review and update your personal account information.</p>
+        <a href="{% url 'profile' %}" class="button button-secondary">View Profile</a>
+    </article>
+</div>
+{% endblock %}
+```
